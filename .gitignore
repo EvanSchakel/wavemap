@@ -1,8 +1,13 @@
 __pycache__/
 *.py[cod]
-.venv/
 .pytest_cache/
-.ruff_cache/
-*.json
-!examples/*.json
-.DS_Store
+*.egg-info/
+dist/
+build/
+.venv/
+
+# Personal house scans, surveys, heatmaps, and Blender exports (keep local/private)
+floorplans/
+surveys/
+heatmaps/
+exports/
