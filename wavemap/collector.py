@@ -5,7 +5,7 @@ import json
 import re
 import statistics
 import subprocess
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 BAND_LABELS = {1: "2.4GHz", 2: "5GHz", 3: "6GHz"}
@@ -220,7 +220,7 @@ def collect_network_quality() -> dict:
 def run_fast_probe(samples: int = 3, ping_count: int = 3, scan: bool = True, ssids: list[str] | None = None) -> dict:
     gw = default_gateway()
     return {
-        "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+        "timestamp_utc": datetime.now(UTC).isoformat(),
         "mode": "fast",
         "wifi": collect_corewlan(samples=samples, scan=scan, ssids=ssids),
         "gateway_ping": collect_ping_stats(gw, count=ping_count) if (gw and ping_count > 0) else {},
@@ -230,7 +230,7 @@ def run_fast_probe(samples: int = 3, ping_count: int = 3, scan: bool = True, ssi
 def run_probe(external_host: str = "1.1.1.1", ping_count: int = 25, ssids: list[str] | None = None) -> dict:
     gw = default_gateway()
     return {
-        "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+        "timestamp_utc": datetime.now(UTC).isoformat(),
         "mode": "full",
         "wifi": collect_corewlan(samples=3, scan=True, ssids=ssids),
         "gateway_ping": collect_ping_stats(gw, count=ping_count) if gw else {},

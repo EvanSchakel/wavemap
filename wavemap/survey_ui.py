@@ -253,7 +253,7 @@ def serve_survey_ui(floorplan: Path, out_jsonl: Path, host: str = "127.0.0.1", p
                     with out_jsonl.open("a", encoding="utf-8") as fh:
                         fh.write(json.dumps(snap) + "\n")
                     self._send_json(snap)
-                except Exception as exc:
+                except Exception as exc:  # noqa: BLE001 - isolate failed samples at the HTTP boundary
                     self._send_json({"error": str(exc)}, status=500)
             elif path == "/api/undo":
                 rows = _read_jsonl(out_jsonl)

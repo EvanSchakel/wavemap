@@ -71,8 +71,8 @@ def render_openplan3d_svg(bundle_dir: Path, out_svg: Path, out_meta: Path | None
     width_m = max_x - min_x
     height_m = max_z - min_z
     scale = 100.0  # 100 px per meter
-    svg_w = max(400, int(math.ceil(width_m * scale)))
-    svg_h = max(400, int(math.ceil(height_m * scale)))
+    svg_w = max(400, math.ceil(width_m * scale))
+    svg_h = max(400, math.ceil(height_m * scale))
 
     def px(x: float, z: float) -> tuple[float, float]:
         return (x - min_x) * scale, (z - min_z) * scale
@@ -163,7 +163,7 @@ def sync_openplan3d_walk(
     out_meta: Path | None = None,
     time_offset_sec: float = 0.0,
 ) -> dict:
-    from datetime import datetime, timezone
+    from datetime import datetime
 
     meta = render_openplan3d_svg(bundle_dir, out_svg, out_meta)
     manifest = json.loads((bundle_dir / "manifest.json").read_text(encoding="utf-8"))
@@ -175,7 +175,7 @@ def sync_openplan3d_walk(
     created_str = manifest.get("provenance", {}).get("createdAt")
     if not created_str:
         raise ValueError("manifest.json missing provenance.createdAt")
-    created_epoch = datetime.fromisoformat(created_str.replace("Z", "+00:00")).timestamp()
+    created_epoch = datetime.fromisoformat(created_str).timestamp()
 
     # Load all frame timestamps and leveled (x, z) poses
     poses: list[tuple[float, float, float]] = []  # (epoch_sec, x_m, z_m)
@@ -216,7 +216,7 @@ def sync_openplan3d_walk(
         ts_str = row.get("timestamp_utc")
         if not ts_str:
             continue
-        ts = datetime.fromisoformat(ts_str.replace("Z", "+00:00")).timestamp()
+        ts = datetime.fromisoformat(ts_str).timestamp()
         if ts < min_t - 2.0 or ts > max_t + 2.0:
             continue
         # Nearest pose (binary search)

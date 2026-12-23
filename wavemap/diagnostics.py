@@ -68,7 +68,7 @@ def analyze_snapshot(snap: dict) -> list[dict]:
     return findings
 
 
-def _num_diff(b: float | int | None, a: float | int | None) -> dict:
+def _num_diff(b: float | None, a: float | None) -> dict:
     delta = round(a - b, 2) if (isinstance(b, (int, float)) and isinstance(a, (int, float))) else None
     return {"before": b, "after": a, "delta": delta}
 

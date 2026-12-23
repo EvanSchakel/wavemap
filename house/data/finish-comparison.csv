@@ -1,0 +1,22 @@
+band,level,approximate area from scan,survey_tiles,median_dbm,paired_tiles,median_change_from_below_db,distance_and_wall_residual_db
+2.4GHz,floor1,"dining area, wood-like",4,-47.0,1,-5.0,1.27
+2.4GHz,floor1,"hall, wood-like",1,-46.0,1,-4.0,1.95
+2.4GHz,floor1,"kitchen, wood-like",8,-50.5,2,-8.75,-0.18
+2.4GHz,floor1,"living room, carpet-like",9,-42.0,5,1.0,1.53
+5GHz,floor1,"dining area, wood-like",13,-56.0,2,-15.0,-0.19
+5GHz,floor1,"hall, wood-like",9,-55.0,4,-13.0,-0.87
+5GHz,floor1,"kitchen, wood-like",11,-53.5,2,-13.75,2.34
+5GHz,floor1,"living room, carpet-like",9,-46.0,2,-13.75,1.23
+6GHz,floor1,"dining area, wood-like",7,-76.0,3,-13.5,-10.75
+6GHz,floor1,"hall, wood-like",8,-61.5,6,-7.0,5.96
+6GHz,floor1,"kitchen, wood-like",13,-68.0,5,-11.0,-0.19
+6GHz,floor1,"living room, carpet-like",12,-57.25,7,-8.0,2.37
+2.4GHz,floor2,"bath area, tile-like",3,-52.0,0,,-0.9
+2.4GHz,floor2,"bedroom areas, carpet-like",15,-56.0,3,2.0,0.59
+2.4GHz,floor2,"second bath area, tile-like",2,-52.25,0,,0.51
+5GHz,floor2,"bath area, tile-like",7,-54.0,0,,5.15
+5GHz,floor2,"bedroom areas, carpet-like",45,-69.0,8,-10.0,0.09
+5GHz,floor2,"second bath area, tile-like",6,-63.5,0,,0.78
+6GHz,floor2,"bath area, tile-like",5,-76.0,0,,-5.12
+6GHz,floor2,"bedroom areas, carpet-like",20,-84.5,5,-7.5,-0.84
+6GHz,floor2,"second bath area, tile-like",4,-77.25,0,,-0.12

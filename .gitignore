@@ -11,3 +11,16 @@ floorplans/
 surveys/
 heatmaps/
 exports/
+
+# Local review and playback files
+node_modules/
+house/viewer/WaveMap.html
+*.blend*
+*.vdb
+*.7z*
+*.raw
+*.pulse
+
+/baseline.json
+/after.json
+/survey.jsonl
